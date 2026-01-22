@@ -1,34 +1,169 @@
-# Gradle files
-.gradle/
-build/
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loyalty Card Signup Form</title>
+  <style>
+    :root {
+      --ink: #000;
+      --paper: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.3;
+    }
+    .page {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .card {
+      border: 2px solid var(--ink);
+      padding: 20px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .intro {
+      margin: 0 0 18px;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      margin: 14px 0 6px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    input[type="text"],
+    input[type="tel"]{
+      width: 100%;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 14px 12px;
+      font-size: 18px;           /* large for handwriting-like entry */
+      height: 56px;              /* large field */
+      outline: none;
+    }
+    input::placeholder {
+      color: #333;
+      opacity: 0.6;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 10px 14px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+    button:hover { background: #f5f5f5; }
+    .privacy {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 2px solid var(--ink);
+      font-size: 12px;
+    }
+    .consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 10px;
+    }
+    .consent input {
+      margin-top: 2px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ink);
+    }
 
-# Local configuration file (sdk path, etc)
-local.properties
+    /* Print-friendly */
+    @media print {
+      .actions { display: none; }
+      .page { padding: 0; }
+      .card { border-width: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-label="Loyalty Card Signup">
+      <h1>Loyalty Card Signup</h1>
+      <p class="intro">
+        Please fill out this form to register for our loyalty card. Your details help us track rewards and contact you
+        about your membership (only if you consent).
+      </p>
 
-# Log/OS Files
-*.log
+      <form action="#" method="post">
+        <div class="row">
+          <div>
+            <label for="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Write your full name"
+              autocomplete="name"
+              required
+            />
+          </div>
 
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
+          <div>
+            <label for="contact">Contact Number</label>
+            <input
+              id="contact"
+              name="contact"
+              type="tel"
+              placeholder="e.g., 09XX XXX XXXX"
+              autocomplete="tel"
+              inputmode="numeric"
+              required
+            />
+          </div>
+        </div>
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+        <div class="privacy">
+          <div class="consent">
+            <input id="consent" name="consent" type="checkbox" required />
+            <label for="consent" style="margin:0; font-weight:400; text-transform:none; letter-spacing:0;">
+              I agree that my information will be used only for loyalty card registration and customer support.
+              We will not sell or share my data with third parties without my permission.
+            </label>
+          </div>
+          <p style="margin:10px 0 0;">
+            By submitting, you confirm the details are accurate.
+          </p>
+        </div>
 
-# Keystore files
-*.jks
-*.keystore
-
-# Google Services (e.g. APIs or Firebase)
-google-services.json
-
-# Android Profiling
-*.hprof
+        <div class="actions">
+          <button type="submit">Submit</button>
+          <button type="button" onclick="window.print()">Print</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
